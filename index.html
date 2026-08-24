@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <title>Vous avez trouvé mes clés ?</title>
+        <meta
+            name="description"
+            content="Page de contact — merci de m'aider à récupérer mes clés."
+        />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta
+            name="theme-color"
+            content="#f6f4ef"
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content="#14161a"
+            media="(prefers-color-scheme: dark)"
+        />
+        <style>
+            :root {
+                --bg: #f6f4ef;
+                --card: #ffffff;
+                --ink: #1b1d21;
+                --muted: #5f646d;
+                --line: #e4e0d8;
+                --accent: #0f6c4e;
+                --accent-ink: #ffffff;
+                --soft: #eef4f1;
+                --shadow:
+                    0 1px 2px rgba(0, 0, 0, 0.05),
+                    0 12px 32px -12px rgba(0, 0, 0, 0.18);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #14161a;
+                    --card: #1c1f25;
+                    --ink: #f2f3f5;
+                    --muted: #a2a8b3;
+                    --line: #2c3038;
+                    --accent: #4ec99a;
+                    --accent-ink: #0d1512;
+                    --soft: #1e2a26;
+                    --shadow:
+                        0 1px 2px rgba(0, 0, 0, 0.4),
+                        0 12px 32px -12px rgba(0, 0, 0, 0.6);
+                }
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background: var(--bg);
+                color: var(--ink);
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    "Helvetica Neue", Arial, sans-serif;
+                line-height: 1.55;
+                -webkit-font-smoothing: antialiased;
+                min-height: 100dvh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+            }
+            main {
+                width: 100%;
+                max-width: 420px;
+            }
+            .card {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 30px 24px 26px;
+                box-shadow: var(--shadow);
+                text-align: center;
+            }
+            .emblem {
+                width: 60px;
+                height: 60px;
+                margin: 0 auto 18px;
+                border-radius: 50%;
+                background: var(--soft);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .emblem svg {
+                width: 30px;
+                height: 30px;
+                stroke: var(--accent);
+                fill: none;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            h1 {
+                font-size: 1.42rem;
+                line-height: 1.25;
+                margin: 0 0 10px;
+                letter-spacing: -0.015em;
+            }
+            .lede {
+                color: var(--muted);
+                font-size: 0.98rem;
+                margin: 0 0 22px;
+            }
+            .lede strong {
+                color: var(--ink);
+                font-weight: 600;
+            }
+            .actions {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            a.btn,
+            button.btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                font: inherit;
+                font-size: 1rem;
+                font-weight: 600;
+                text-decoration: none;
+                padding: 14px 16px;
+                border-radius: 12px;
+                border: 1px solid var(--line);
+                background: var(--card);
+                color: var(--ink);
+                cursor: pointer;
+                width: 100%;
+                transition:
+                    transform 0.12s ease,
+                    opacity 0.12s ease;
+            }
+            a.btn:active,
+            button.btn:active {
+                transform: scale(0.985);
+            }
+            .btn.primary {
+                background: var(--accent);
+                color: var(--accent-ink);
+                border-color: transparent;
+            }
+            .btn svg {
+                width: 18px;
+                height: 18px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.9;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .mail {
+                margin: 20px 0 0;
+                padding-top: 18px;
+                border-top: 1px solid var(--line);
+                font-size: 0.88rem;
+                color: var(--muted);
+                word-break: break-all;
+            }
+            .mail code {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 0.9em;
+                color: var(--ink);
+            }
+            .note {
+                margin: 16px 0 0;
+                font-size: 0.82rem;
+                color: var(--muted);
+            }
+            .toast {
+                position: fixed;
+                left: 50%;
+                bottom: 26px;
+                transform: translate(-50%, 14px);
+                background: var(--ink);
+                color: var(--bg);
+                padding: 10px 16px;
+                border-radius: 999px;
+                font-size: 0.88rem;
+                opacity: 0;
+                pointer-events: none;
+                transition:
+                    opacity 0.2s,
+                    transform 0.2s;
+            }
+            .toast.on {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <div class="card">
+                <div class="emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 3.5a5.5 5.5 0 1 0-4.2 9.05L4 19.85V22h2.2l1-1v-1.6h1.6l1-1v-1.6h1.6l1.4-1.4A5.5 5.5 0 0 0 15.5 3.5Z"
+                        />
+                        <circle
+                            cx="16.6"
+                            cy="7.4"
+                            r="1.15"
+                            fill="currentColor"
+                            stroke="none"
+                            style="fill: var(--accent)"
+                        />
+                    </svg>
+                </div>
+                <h1>Vous avez trouvé mes clés&nbsp;?</h1>
+                <p class="lede">
+                    Merci beaucoup&nbsp;! Je suis <strong>Antoine</strong>. Un
+                    simple message suffit, je m'organise pour venir les
+                    récupérer.
+                </p>
+
+                <div class="actions">
+                    <a
+                        class="btn primary"
+                        href="mailto:key.finder.stamp@gmail.com?subject=J'ai%20trouv%C3%A9%20vos%20cl%C3%A9s&amp;body=Bonjour%20Antoine%2C%0A%0AJ'ai%20trouv%C3%A9%20vos%20cl%C3%A9s%20%C3%A0%20l'endroit%20suivant%20%3A%20%0A%0AVous%20pouvez%20me%20joindre%20au%20%3A%20%0A%0A"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <rect
+                                x="2.5"
+                                y="4.5"
+                                width="19"
+                                height="15"
+                                rx="2.5"
+                            />
+                            <path d="m3.5 6.5 8.5 6 8.5-6" />
+                        </svg>
+                        Écrire un email
+                    </a>
+                    <button class="btn" id="copy" type="button">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="12" height="12" rx="2.5" />
+                            <path
+                                d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"
+                            />
+                        </svg>
+                        Copier l'adresse
+                    </button>
+                </div>
+
+                <p class="mail">
+                    Adresse&nbsp;:
+                    <code id="addr">key.finder.stamp@gmail.com</code>
+                </p>
+                <p class="note">Cette page ne collecte aucune donnée.</p>
+            </div>
+        </main>
+        <div class="toast" id="toast" role="status" aria-live="polite">
+            Adresse copiée
+        </div>
+        <script>
+            (function () {
+                var btn = document.getElementById("copy"),
+                    addr = document.getElementById("addr").textContent.trim(),
+                    toast = document.getElementById("toast"),
+                    t;
+                function flash(msg) {
+                    toast.textContent = msg;
+                    toast.classList.add("on");
+                    clearTimeout(t);
+                    t = setTimeout(function () {
+                        toast.classList.remove("on");
+                    }, 1900);
+                }
+                btn.addEventListener("click", function () {
+                    var done = function () {
+                        flash("Adresse copiée");
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard
+                            .writeText(addr)
+                            .then(done)
+                            .catch(fallback);
+                    } else {
+                        fallback();
+                    }
+                    function fallback() {
+                        try {
+                            var ta = document.createElement("textarea");
+                            ta.value = addr;
+                            ta.setAttribute("readonly", "");
+                            ta.style.position = "fixed";
+                            ta.style.opacity = "0";
+                            document.body.appendChild(ta);
+                            ta.select();
+                            document.execCommand("copy");
+                            document.body.removeChild(ta);
+                            done();
+                        } catch (e) {
+                            flash("Copie impossible — sélectionnez l’adresse");
+                        }
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>
